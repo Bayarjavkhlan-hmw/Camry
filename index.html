@@ -74,6 +74,8 @@ if (!cfg) showSetup();
 else {
   client = mqtt.connect('wss://' + cfg.host + ':8084/mqtt', {username:cfg.user, password:cfg.pass});
   client.on('connect', () => client.subscribe('camry/status'));
+  client.on('connect', () => $('info').textContent = 'Connected to server');
+  client.on('close', () => $('info').textContent = 'Not connected to ' + cfg.host);
   client.on('error', e => $('msg').textContent = 'Login or connection problem: ' + e.message);
   client.on('message', (topic, m) => {
     try { s = JSON.parse(m); seen = Date.now(); draw(); } catch (e) {}
