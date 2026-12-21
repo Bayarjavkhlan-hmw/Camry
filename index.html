@@ -72,7 +72,7 @@ $('start').onclick = () => send('start');
 $('stop').onclick = () => send('stop');
 if (!cfg) showSetup();
 else {
-  client = mqtt.connect('wss://' + cfg.host + ':8884/mqtt', {username:cfg.user, password:cfg.pass});
+  client = mqtt.connect('wss://' + cfg.host + ':8084/mqtt', {username:cfg.user, password:cfg.pass});
   client.on('connect', () => client.subscribe('camry/status'));
   client.on('error', e => $('msg').textContent = 'Login or connection problem: ' + e.message);
   client.on('message', (topic, m) => {
